@@ -1,11 +1,8 @@
+<a id="indir"></a>
+
+[![Telefon için indir (APK)](assets/indir-apk.svg)](https://github.com/OculusMini/Telefonum/releases/download/v0.4.0/Telefonum-Yardimci-1.0.apk) [![Windows için indir (EXE)](assets/indir-exe.svg)](https://github.com/OculusMini/Telefonum/releases/download/v0.4.1/Telefonum-Kurulum-0.4.1.exe)
+
 # Telefonum
-
-## İndir
-
-| | Dosya |
-|---|---|
-| **Windows** | **[Telefonum-Kurulum-0.4.1.exe](https://github.com/OculusMini/Telefonum/releases/download/v0.4.1/Telefonum-Kurulum-0.4.1.exe)** |
-| Telefon yardımcısı (isteğe bağlı) | [Telefonum-Yardimci-1.0.apk](https://github.com/OculusMini/Telefonum/releases/download/v0.4.0/Telefonum-Yardimci-1.0.apk) |
 
 Yardımcıyı ayrıca indirmen gerekmez: uygulamada **Ayarlar › Yardımcıyı kur** aynı uygulamayı gereken izinlerle kurar. Eski sürümler: [tüm sürümler](https://github.com/OculusMini/Telefonum/releases).
 
