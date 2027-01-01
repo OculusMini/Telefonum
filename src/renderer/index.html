@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Telefonum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span id="title">Telefonum</span></header>
+
+<main id="connect">
+  <div class="inner">
+    <h1 id="heading">Telefonunu bağla</h1>
+    <p id="lead" class="muted" role="status"></p>
+    <div id="phones"></div>
+    <ol id="steps">
+      <li><b>Geliştirici seçeneklerini aç</b><span>Telefonda Ayarlar › Telefon hakkında › Yazılım bilgisi. “Yapım numarası”na 7 kez dokun.</span></li>
+      <li><b>USB hata ayıklamayı aç</b><span>Ayarlar › Geliştirici seçenekleri. Samsung'da önce Güvenlik › Otomatik Engelleyici'yi kapatman gerekebilir.</span></li>
+      <li><b>Kabloyu tak ve izin ver</b><span>Telefonda çıkan pencerede “Bu bilgisayara her zaman izin ver”i işaretle.</span></li>
+    </ol>
+    <div class="links">
+      <button class="link" id="showPair">Kablosuz eşleştir</button>
+      <button class="link" data-open="settings">Ayarlar</button>
+    </div>
+  </div>
+</main>
+
+<main id="phone" hidden>
+  <div id="stage">
+    <div id="frame"><canvas id="screen" width="1" height="1"></canvas><div id="layer" hidden></div></div>
+    <p id="empty" hidden>İkinci ekran hazır. Bir uygulama aç.</p>
+    <div id="gameBar" hidden></div>
+  </div>
+  <textarea id="typer" aria-label="Telefona yaz" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+  <nav id="rail" aria-label="Telefon tuşları"></nav>
+</main>
+
+<dialog id="pair" aria-labelledby="pairTitle">
+  <form>
+    <h2 id="pairTitle">Kablosuz eşleştir</h2>
+    <p class="muted">Telefonda Geliştirici seçenekleri › Kablosuz hata ayıklama › “Cihazı eşleştirme koduyla eşle”yi aç. Orada yazanları gir.</p>
+    <label>IP adresi ve port<input id="pairAddress" placeholder="192.168.1.20:41234" pattern="\s*\d+\.\d+\.\d+\.\d+:\d+\s*" required></label>
+    <label>Eşleştirme kodu<input id="pairCode" inputmode="numeric" placeholder="123456" pattern="\s*\d{6}\s*" required></label>
+    <div class="actions"><button type="button" data-close>Vazgeç</button><button class="primary">Eşleştir</button></div>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <form method="dialog">
+    <h2 id="settingsTitle">Ayarlar</h2>
+    <label>Gösterilen ekran<select id="mode"><option value="ayna">Telefonun kendi ekranı</option><option value="ayri">Ayrı ekran (telefon boşta kalır)</option></select></label>
+    <label class="check" id="screenOffRow"><input type="checkbox" id="screenOff">Kullanırken telefonun ekranı kapalı dursun</label>
+    <label>Görüntü<select id="quality"><option value="akici">Akıcı (zayıf Wi-Fi)</option><option value="dengeli">Dengeli</option><option value="net">En net</option></select></label>
+    <label>Telefonun sesi<select id="audio"><option value="ikisi">Telefonda ve bilgisayarda</option><option value="bilgisayar">Sadece bilgisayarda</option><option value="kapali">Sadece telefonda</option></select></label>
+    <label>Klavye<select id="keyboard"><option value="harf">Harf gönder (ayar gerektirmez)</option><option value="fiziksel">Gerçek klavye (ş ğ ı panoya dokunmaz)</option></select></label>
+    <div id="layoutRow" class="note"><span>Telefonda “Telefonum klavye” için Türkçe düzeni bir kez seç.</span><button type="button" id="layout">Telefonda aç</button></div>
+    <label class="check"><input type="checkbox" id="auto">Açılışta son telefona bağlan</label>
+    <label class="check"><input type="checkbox" id="tray">Kapatınca arka planda çalışsın (Ctrl+Alt+P açar)</label>
+    <label class="check"><input type="checkbox" id="autostart">Windows'la birlikte başlasın</label>
+    <label class="check"><input type="checkbox" id="notifications">Telefon bildirimlerini göster</label>
+    <div class="note"><span>Bildirimler ve yeniden başlayınca kendini toparlama için telefona küçük bir yardımcı uygulama kurulur.</span><button type="button" id="helper">Yardımcıyı kur</button></div>
+    <div class="actions"><button type="button" class="link" id="report">Sorun raporunu kopyala</button><button class="primary">Tamam</button></div>
+  </form>
+</dialog>
+
+<dialog id="apps" aria-label="Uygulama aç">
+  <input id="appQuery" placeholder="Uygulama ara" aria-label="Uygulama ara" aria-controls="appList" autocomplete="off" spellcheck="false">
+  <div id="appList" role="listbox" aria-label="Uygulamalar"></div>
+  <button type="button" class="link" id="appRefresh">Listeyi yenile</button>
+</dialog>
+
+<dialog id="files" aria-labelledby="filesTitle">
+  <h2 id="filesTitle">Telefondan dosya al</h2>
+  <div class="tabs"><button type="button" data-dir="/sdcard/DCIM/Camera">Kamera</button><button type="button" data-dir="/sdcard/Download">İndirilenler</button><button type="button" data-dir="/sdcard">Tümü</button></div>
+  <div class="path"><button type="button" id="fileUp" aria-label="Üst klasör">↑</button><span id="filePath" class="muted"></span></div>
+  <div id="fileList"></div>
+  <div class="actions"><button type="button" data-close>Kapat</button><button type="button" class="primary" id="fileGet" disabled>Dosya seç</button></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

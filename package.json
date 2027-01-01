@@ -1,0 +1,48 @@
+{
+  "name": "telefonum",
+  "version": "0.3.0",
+  "description": "Android telefonu bilgisayardan kontrol et",
+  "main": "dist/main.mjs",
+  "scripts": {
+    "start": "node scripts/vendor.mjs && node scripts/build.mjs && electron .",
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:e2e": "node scripts/build.mjs && node test/e2e.mjs",
+    "paketle": "node scripts/vendor.mjs win32 && node scripts/yardimci.mjs && node scripts/build.mjs && electron-builder --win zip --x64",
+    "yardimci": "node scripts/yardimci.mjs"
+  },
+  "author": "Telefonum",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "productName": "Telefonum",
+  "private": true,
+  "type": "module",
+  "build": {
+    "appId": "local.telefonum",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor"
+      }
+    ],
+    "win": {
+      "icon": "assets/simge.png",
+      "signExecutable": false
+    }
+  }
+}
