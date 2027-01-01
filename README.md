@@ -1,9 +1,20 @@
 # Telefonum
 
+## İndir
+
+| | Dosya |
+|---|---|
+| **Windows** | **[Telefonum-Kurulum-0.4.1.exe](https://github.com/OculusMini/Telefonum/releases/download/v0.4.1/Telefonum-Kurulum-0.4.1.exe)** |
+| Telefon yardımcısı (isteğe bağlı) | [Telefonum-Yardimci-1.0.apk](https://github.com/OculusMini/Telefonum/releases/download/v0.4.0/Telefonum-Yardimci-1.0.apk) |
+
+Yardımcıyı ayrıca indirmen gerekmez: uygulamada **Ayarlar › Yardımcıyı kur** aynı uygulamayı gereken izinlerle kurar. Eski sürümler: [tüm sürümler](https://github.com/OculusMini/Telefonum/releases).
+
+## Nedir
+
 Android telefonu bilgisayardan canlı izleyip kontrol eden Windows uygulaması. Telefon ve bilgisayar aynı Wi-Fi'de olmalı; ilk kurulumda bir kez USB kablo gerekir. Veriler evdeki ağdan dışarı çıkmaz.
 
 ## Kurulum
-1. `Telefonum-Kurulum-0.4.1.exe`yi çalıştır. Uygulama kendini kurar, masaüstüne kısayol koyar ve açılır; yönetici izni gerekmez. İmzasız olduğu için Windows uyarırsa "Ek bilgi › Yine de çalıştır". Yeni sürümü üstüne kurabilirsin, ayarların kalır.
+1. [Telefonum-Kurulum-0.4.1.exe](https://github.com/OculusMini/Telefonum/releases/download/v0.4.1/Telefonum-Kurulum-0.4.1.exe) dosyasını indirip çalıştır. Uygulama kendini kurar, masaüstüne kısayol koyar ve açılır; yönetici izni gerekmez. İmzasız olduğu için Windows uyarırsa "Ek bilgi › Yine de çalıştır". Yeni sürümü üstüne kurabilirsin, ayarların kalır.
 2. Telefonda Ayarlar › Telefon hakkında › Yazılım bilgisi › "Yapım numarası"na 7 kez dokun.
 3. Geliştirici seçenekleri › **USB hata ayıklama**yı aç. (Samsung: gerekirse önce Güvenlik › Otomatik Engelleyici'yi kapat. Xiaomi: "USB hata ayıklama (Güvenlik ayarları)"nı da aç.)
 4. Kabloyu tak, telefonda "Bu bilgisayara her zaman izin ver"i işaretleyip onayla.
