@@ -3,7 +3,7 @@
 Android telefonu bilgisayardan canlı izleyip kontrol eden Windows uygulaması. Telefon ve bilgisayar aynı Wi-Fi'de olmalı; ilk kurulumda bir kez USB kablo gerekir. Veriler evdeki ağdan dışarı çıkmaz.
 
 ## Kurulum
-1. `Telefonum-0.4.0-win.zip` dosyasını bir klasöre çıkar, `Telefonum.exe`yi aç. İmzasız olduğu için Windows uyarırsa "Ek bilgi › Yine de çalıştır".
+1. `Telefonum-Kurulum-0.4.1.exe`yi çalıştır. Uygulama kendini kurar, masaüstüne kısayol koyar ve açılır; yönetici izni gerekmez. İmzasız olduğu için Windows uyarırsa "Ek bilgi › Yine de çalıştır". Yeni sürümü üstüne kurabilirsin, ayarların kalır.
 2. Telefonda Ayarlar › Telefon hakkında › Yazılım bilgisi › "Yapım numarası"na 7 kez dokun.
 3. Geliştirici seçenekleri › **USB hata ayıklama**yı aç. (Samsung: gerekirse önce Güvenlik › Otomatik Engelleyici'yi kapat. Xiaomi: "USB hata ayıklama (Güvenlik ayarları)"nı da aç.)
 4. Kabloyu tak, telefonda "Bu bilgisayara her zaman izin ver"i işaretleyip onayla.
@@ -48,7 +48,7 @@ Bağlanınca telefonun fiziksel ekranı kapanır, telefon çalışmaya devam ede
 - Kablosuz bağlantı Android 11, ses Android 11, sesin iki yerden çıkması Android 13 ister.
 
 ## Geliştirme
-`npm install`, sonra `npm start`. Testler: `npm run check`, `npm test`, `npm run test:e2e` (ffmpeg ister). Yardımcı uygulama: `npm run yardimci` (JDK 17+, Android Studio gerekmez). Windows paketi: `npm run paketle`.
+`npm install`, sonra `npm start`. Testler: `npm run check`, `npm test`, `npm run test:e2e` (ffmpeg ister). Yardımcı uygulama: `npm run yardimci` (JDK 17+, Android Studio gerekmez). Windows kurulum dosyası: `npm run paketle` (Linux'ta Wine da gerekir).
 
 - `src/shared/protocol.ts`: scrcpy 5.2 protokolü. Sürüm değişince `scripts/vendor.mjs` ile birlikte güncellenir.
 - `src/main/`: adb, oturum, durum yönetimi. `controller.ts` Electron'dan bağımsızdır.
