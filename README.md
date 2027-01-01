@@ -3,7 +3,7 @@
 Android telefonu bilgisayardan canlı izleyip kontrol eden Windows uygulaması. Telefon ve bilgisayar aynı Wi-Fi'de olmalı; ilk kurulumda bir kez USB kablo gerekir. Veriler evdeki ağdan dışarı çıkmaz.
 
 ## Kurulum
-1. `Telefonum-0.3.0-win.zip` dosyasını bir klasöre çıkar, `Telefonum.exe`yi aç. İmzasız olduğu için Windows uyarırsa "Ek bilgi › Yine de çalıştır".
+1. `Telefonum-0.4.0-win.zip` dosyasını bir klasöre çıkar, `Telefonum.exe`yi aç. İmzasız olduğu için Windows uyarırsa "Ek bilgi › Yine de çalıştır".
 2. Telefonda Ayarlar › Telefon hakkında › Yazılım bilgisi › "Yapım numarası"na 7 kez dokun.
 3. Geliştirici seçenekleri › **USB hata ayıklama**yı aç. (Samsung: gerekirse önce Güvenlik › Otomatik Engelleyici'yi kapat. Xiaomi: "USB hata ayıklama (Güvenlik ayarları)"nı da aç.)
 4. Kabloyu tak, telefonda "Bu bilgisayara her zaman izin ver"i işaretleyip onayla.
@@ -36,6 +36,7 @@ Bağlanınca telefonun fiziksel ekranı kapanır, telefon çalışmaya devam ede
 
 ## Diğer özellikler
 - **Ayrı ekran:** Telefonun içinde, yalnızca bilgisayarda görünen ikinci bir ekran açar; telefonun kendisi başkası tarafından kullanılabilir. Android 10 ister. Bazı uygulamalar ikinci ekranda açılmaz.
+- **Hep üstte küçük pencere:** Telefon ekranın köşesinde, diğer pencerelerin üstünde küçük durur. Sol üstteki tuş büyütür.
 - **Gerçek klavye:** Telefon bilgisayarın klavyesini takılı bir USB klavye sanır. Ayarlar › Klavye'den seçilir, telefonda bir kez Türkçe düzen ayarlanır.
 - **Oyun modu:** Klavye tuşlarını ekrandaki noktalara ve WASD yön çubuğuna atar. Dik ve yan ekran için ayrı tuşlar saklanır. Xbox uyumlu oyun kolu takılınca kendiliğinden telefona bağlanır.
 - **Dosya alma, ekran görüntüsü, ekran videosu:** İndirilenler, Resimler ve Videolar içindeki Telefonum klasörüne kaydedilir.

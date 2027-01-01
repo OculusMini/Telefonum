@@ -46,6 +46,7 @@ export type AppEvent =
   | { type: 'video'; packet: MediaPacket }
   | { type: 'audioCodec'; codec: string }
   | { type: 'audio'; packet: MediaPacket }
+  | { type: 'mini'; on: boolean }
   | { type: 'notice'; text: string; tone: 'info' | 'error' }
 
 export type Api = {
@@ -62,6 +63,8 @@ export type Api = {
   startApp(id: string): void
   files(dir: string): Promise<PhoneFile[] | null>
   pull(dir: string, names: string[]): Promise<void>
+  /** Hep üstte duran, tuşsuz küçük pencere. */
+  setMini(on: boolean): Promise<void>
   recordStart(ext: 'mp4' | 'webm'): Promise<boolean>
   recordChunk(data: Uint8Array): void
   recordStop(): Promise<void>

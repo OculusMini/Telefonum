@@ -14,6 +14,7 @@ const api: Api = {
   startApp: (id) => ipcRenderer.send('startApp', id),
   files: (dir) => ipcRenderer.invoke('files', dir),
   pull: (dir, names) => ipcRenderer.invoke('pull', dir, names),
+  setMini: (on) => ipcRenderer.invoke('mini', on),
   recordStart: (ext) => ipcRenderer.invoke('recordStart', ext),
   recordChunk: (data) => ipcRenderer.send('recordChunk', data),
   recordStop: () => ipcRenderer.invoke('recordStop'),

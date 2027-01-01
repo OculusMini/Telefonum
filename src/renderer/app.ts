@@ -73,6 +73,7 @@ const RAIL: (RailItem | null)[] = [
   { label: 'Ekranı kaydet', icon: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>', run: () => void record() },
   { label: 'Ayrı ekran', icon: '<rect x="4" y="5" width="9" height="14" rx="2"/><path d="M16 8h2.5A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5H16"/>', run: () => void change({ mode: settings.mode === 'ayri' ? 'ayna' : 'ayri' }) },
   { label: 'Telefonun kendi ekranını kapat', icon: '<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>', run: () => setDisplayOff(!displayOff, true), mirrorOnly: true },
+  { label: 'Hep üstte küçük pencere', icon: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><rect x="12.5" y="10.5" width="5" height="5.5" rx="1" fill="currentColor"/>', run: () => void api.setMini(true) },
   { label: 'Oyun modu', icon: '<path d="M8 8h8a5 5 0 015 5.5c0 4-3.5 4-5 1.5H8c-1.5 2.5-5 2.5-5-1.5A5 5 0 018 8zM8 10.5v3M6.5 12h3M15.5 11v.01M17 13v.01"/>', run: () => game.toggle() },
   null,
   { label: 'Ayarlar', icon: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', run: () => openSettings() },
@@ -215,6 +216,10 @@ api.onEvent((e) => {
     case 'audio': return audio.push(e.packet)
     case 'audioCodec': return audio.start(e.codec)
     case 'size': size = { width: e.width, height: e.height }; layout(); return game.refresh()
+    case 'mini':
+      document.body.classList.toggle('mini', e.on)
+      $('grow').hidden = !e.on
+      return layout()
     case 'notice': return toast(e.text, e.tone)
     case 'phones': phones = e.phones; return render()
     case 'status':
@@ -297,6 +302,7 @@ $('helper').addEventListener('click', (e) => {
 $('report').addEventListener('click', () => void api.copyReport())
 const pair = $<HTMLDialogElement>('pair')
 $('showPair').addEventListener('click', () => pair.showModal())
+$('grow').addEventListener('click', () => { void api.setMini(false); typer.focus() })
 for (const b of document.querySelectorAll<HTMLElement>('dialog [data-close]')) b.addEventListener('click', () => b.closest('dialog')!.close())
 pair.querySelector('form')!.addEventListener('submit', async (e) => {
   e.preventDefault()

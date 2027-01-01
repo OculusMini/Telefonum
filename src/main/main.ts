@@ -67,24 +67,62 @@ const controller = new Controller({
 })
 const emit = (e: AppEvent) => { if (win && !win.isDestroyed()) win.webContents.send('event', e) }
 
-/** Telefon dönünce pencere de döner; alan yaklaşık aynı kalır, ekrana sığmayan küçültülür. */
-function fitWindow(width: number, height: number) {
+let phoneSize = { width: 9, height: 19 }
+let mini = false
+/** Küçük pencereye geçmeden önceki yer ve boy. */
+let normalBounds: Electron.Rectangle | null = null
+const MINI_LONG = 440
+const MIN = { normal: [340, 320], mini: [190, 190] } as const
+
+/** Telefon dönünce pencere de döner; uzun kenar korunur, ekrana sığmayan küçültülür. */
+function fitWindow(wantedLong?: number) {
   if (!win || win.isMaximized() || win.isFullScreen()) return
-  const area = screen.getDisplayMatching(win.getBounds()).workArea
-  const chromeW = (width > height ? WIDE_RAIL : RAIL) + PAD, chromeH = TITLEBAR + PAD
-  const long = Math.max(win.getContentSize()[0]! - chromeW, win.getContentSize()[1]! - chromeH)
+  const { width, height } = phoneSize
+  const old = win.getBounds()
+  const area = screen.getDisplayMatching(old).workArea
+  const chromeW = PAD + (mini ? 0 : width > height ? WIDE_RAIL : RAIL), chromeH = TITLEBAR + PAD
+  const long = wantedLong ?? Math.max(win.getContentSize()[0]! - chromeW, win.getContentSize()[1]! - chromeH)
   const scale = Math.min(long / Math.max(width, height), (area.width - chromeW) / width, (area.height - chromeH) / height)
-  const w = Math.round(width * scale + chromeW), h = Math.round(height * scale + chromeH)
-  win.setContentSize(w, h)
+  win.setContentSize(Math.round(width * scale + chromeW), Math.round(height * scale + chromeH))
   const b = win.getBounds()
+  // Küçük pencere köşesinden tutulur: dönünce ekranın ortasına doğru büyür.
+  const x = mini ? old.x + old.width - b.width : b.x, y = mini ? old.y + old.height - b.height : b.y
   win.setPosition(
-    Math.round(Math.min(Math.max(b.x, area.x), area.x + area.width - b.width)),
-    Math.round(Math.min(Math.max(b.y, area.y), area.y + area.height - b.height)))
+    Math.round(Math.min(Math.max(x, area.x), area.x + area.width - b.width)),
+    Math.round(Math.min(Math.max(y, area.y), area.y + area.height - b.height)))
+}
+
+function setMini(on: boolean) {
+  if (!win || on === mini) return
+  mini = on
+  const [minW, minH] = on ? MIN.mini : MIN.normal
+  if (on) {
+    if (win.isFullScreen()) win.setFullScreen(false)
+    if (win.isMaximized()) win.unmaximize()
+    normalBounds = win.getBounds()
+  }
+  win.setMinimumSize(minW, minH)
+  win.setAlwaysOnTop(on)
+  if (on) {
+    fitWindow(MINI_LONG)
+    const area = screen.getDisplayMatching(win.getBounds()).workArea, b = win.getBounds()
+    win.setPosition(area.x + area.width - b.width - 16, area.y + area.height - b.height - 16)
+  } else if (normalBounds) {
+    win.setBounds(normalBounds)
+    // Küçükken telefon dönmüş olabilir.
+    fitWindow()
+  }
+  emit({ type: 'mini', on })
 }
 
 let pendingApp: string | null = null
 controller.on('event', (e) => {
-  if (e.type === 'size') fitWindow(e.width, e.height)
+  if (e.type === 'size') {
+    phoneSize = { width: e.width, height: e.height }
+    fitWindow()
+  }
+  // Bağlantı ekranı küçük pencereye sığmaz. Yeniden bağlanırken küçük kalır.
+  if (e.type === 'status' && e.status.phase === 'idle') setMini(false)
   if (e.type === 'status' && e.status.phase === 'connected' && pendingApp) {
     controller.startApp(pendingApp)
     pendingApp = null
@@ -168,7 +206,7 @@ const overlay = () => ({ color: '#00000000', symbolColor: nativeTheme.shouldUseD
 function createWindow() {
   const area = screen.getPrimaryDisplay().workArea
   win = new BrowserWindow({
-    width: 440, height: Math.min(860, area.height - 40), minWidth: 340, minHeight: 320,
+    width: 440, height: Math.min(860, area.height - 40), minWidth: MIN.normal[0], minHeight: MIN.normal[1],
     title: 'Telefonum', show: false, icon: iconPath,
     titleBarStyle: 'hidden', titleBarOverlay: overlay(),
     ...(acrylic ? { backgroundMaterial: 'acrylic' as const, backgroundColor: '#00000000' } : { backgroundColor: nativeTheme.shouldUseDarkColors ? '#17181b' : '#eceef1' }),
@@ -194,6 +232,7 @@ ipcMain.handle('ready', () => {
   return { settings: store.settings, acrylic }
 })
 ipcMain.handle('connect', (_e, id: string) => controller.connect(id))
+ipcMain.handle('mini', (_e, on: boolean) => { if (!on || controller.connected) setMini(on) })
 ipcMain.handle('disconnect', () => controller.disconnect())
 ipcMain.handle('setupWifi', (_e, id: string) => controller.setupWifi(id))
 ipcMain.handle('pair', (_e, address: string, code: string) => controller.pair(address, code))
